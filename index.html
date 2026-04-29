@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel English - Ziláudio Luiz Pereira</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;0,800;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --bg: #0a0a0a;
+            --bg-card: #141414;
+            --bg-card-hover: #1a1a1a;
+            --bg-elevated: #1e1e1e;
+            --bg-input: #1c1c1c;
+            --border: #2a2a2a;
+            --border-light: #333;
+            --gold: #c8a24e;
+            --gold-light: #e2c67a;
+            --gold-dim: rgba(200,162,78,0.15);
+            --gold-glow: rgba(200,162,78,0.08);
+            --white: #ffffff;
+            --text: #e8e8e8;
+            --text-mid: #999;
+            --text-dim: #666;
+            --success: #4ade80;
+            --success-bg: rgba(74,222,128,0.1);
+            --success-border: rgba(74,222,128,0.25);
+            --danger: #f87171;
+            --danger-bg: rgba(248,113,113,0.1);
+            --danger-border: rgba(248,113,113,0.25);
+            --warn: #fbbf24;
+            --warn-bg: rgba(251,191,36,0.1);
+            --warn-border: rgba(251,191,36,0.25);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===== IMAGES ===== */
+        .img-airport { background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1200&q=80'); }
+        .img-hotel { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80'); }
+        .img-transport { background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80'); }
+        .img-restaurant { background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80'); }
+        .img-emergency { background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80'); }
+        .img-shopping { background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80'); }
+
+        /* ===== HEADER ===== */
+        .header {
+            position: relative;
+            min-height: 400px;
+            display: flex;
+            align-items: flex-end;
+            padding: 3rem 2rem;
+            overflow: hidden;
+            background: url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1400&q=80') center/cover no-repeat;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 40%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .passport-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--gold);
+            border-radius: 0;
+            padding: 0.35rem 1rem;
+            font-size: 0.65rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.2rem;
+        }
+
+        .header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            color: var(--text-mid);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .student-info {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 0.5px;
+        }
+
+        .student-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .student-info span::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .progress-passport {
+            margin-top: 2rem;
+            background: rgba(255,255,255,0.04);
+            border-radius: 0;
+            padding: 1.2rem 1.5rem;
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+        }
+
+        .progress-passport .progress-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.72rem;
+            color: var(--text-mid);
+            margin-bottom: 0.6rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .progress-bar-outer {
+            background: var(--border);
+            height: 3px;
+            overflow: hidden;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        .stamps-row {
+            display: flex;
+            justify-content: flex-start;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .stamp {
+            width: 64px;
+            height: 64px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+            opacity: 0.3;
+            transition: all 0.4s ease;
+            background-size: cover;
+            background-position: center;
+            filter: grayscale(100%);
+        }
+
+        .stamp::after {
+            content: attr(data-label);
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 0.15rem 0.2rem;
+            font-size: 0.5rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            text-align: center;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: var(--text-dim);
+        }
+
+        .stamp.earned {
+            opacity: 1;
+            border-color: var(--gold);
+            filter: grayscale(0%);
+            box-shadow: 0 0 20px rgba(200,162,78,0.2);
+        }
+
+        .stamp.earned::after { color: var(--gold); }
+
+        /* ===== TABS ===== */
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem 1rem; }
+
+        .tabs {
+            display: flex;
+            gap: 0;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 0.5rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-dim);
+            transition: all 0.3s ease;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .tab-btn.active {
+            color: var(--white);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .tab-btn:hover:not(.active) { color: var(--text-mid); }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ===== LESSON CARDS ===== */
+        .lesson-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .lesson-card:hover { border-color: var(--border-light); }
+
+        .lesson-header {
+            padding: 0;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: stretch;
+            position: relative;
+            user-select: none;
+            min-height: 140px;
+            overflow: hidden;
+        }
+
+        .lesson-header-img {
+            width: 200px;
+            min-height: 100%;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .lesson-header-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, transparent 60%, var(--bg-card) 100%);
+        }
+
+        .lesson-header-content {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .lesson-number {
+            font-size: 0.6rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 0.4rem;
+        }
+
+        .lesson-header-content h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.3rem;
+            line-height: 1.2;
+        }
+
+        .lesson-desc {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            font-weight: 300;
+        }
+
+        .lesson-progress-mini {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-top: 0.8rem;
+        }
+
+        .mini-bar {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            max-width: 120px;
+            overflow: hidden;
+        }
+
+        .mini-bar-fill {
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .mini-percent {
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            letter-spacing: 1px;
+        }
+
+        .expand-icon {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            transition: transform 0.3s ease;
+        }
+
+        .lesson-card.open .expand-icon { transform: translateY(-50%) rotate(180deg); }
+
+        .lesson-body { display: none; padding: 1.5rem; border-top: 1px solid var(--border); }
+        .lesson-card.open .lesson-body { display: block; animation: fadeIn 0.3s ease; }
+
+        /* ===== EXERCISE SECTIONS ===== */
+        .exercise-section {
+            background: var(--bg-elevated);
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        .exercise-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--white);
+        }
+
+        .exercise-section h4 .badge {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            padding: 0.2rem 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .badge-vocab { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(200,162,78,0.3); }
+        .badge-speak { background: rgba(168,85,247,0.1); color: #c084fc; border: 1px solid rgba(168,85,247,0.25); }
+        .badge-listen { background: rgba(59,130,246,0.1); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+        .badge-practice { background: rgba(34,197,94,0.1); color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+        .badge-quiz { background: rgba(244,63,94,0.1); color: #fb7185; border: 1px solid rgba(244,63,94,0.25); }
+        .badge-media { background: rgba(99,102,241,0.1); color: #818cf8; border: 1px solid rgba(99,102,241,0.25); }
+
+        .section-img {
+            width: 100%;
+            height: 160px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-elevated) 0%, transparent 60%);
+        }
+
+        /* ===== VOCAB MATCH ===== */
+        .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+
+        .vocab-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .vocab-item:hover { border-color: var(--gold); background: var(--gold-glow); }
+        .vocab-item.selected { border-color: var(--gold); background: var(--gold-dim); }
+        .vocab-item.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); pointer-events: none; }
+        .vocab-item.wrong { border-color: var(--danger); background: var(--danger-bg); animation: shake 0.4s ease; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .vocab-item .vocab-eng { font-size: 0.7rem; color: var(--text-dim); margin-top: 0.2rem; display: none; }
+        .vocab-item.correct .vocab-eng { display: block; color: var(--success); }
+
+        /* ===== SPEECH PRACTICE ===== */
+        .speech-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            margin-bottom: 0.6rem;
+            transition: all 0.2s ease;
+        }
+
+        .speech-card:hover { border-color: var(--border-light); }
+
+        .speech-phrase {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 0.2rem;
+        }
+
+        .speech-translation {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .speech-controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: var(--text);
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover { border-color: var(--gold); color: var(--gold); }
+
+        .btn-listen { border-color: var(--gold); color: var(--gold); }
+        .btn-listen:hover { background: var(--gold-dim); }
+
+        .btn-record { border-color: var(--danger); color: var(--danger); }
+        .btn-record:hover { background: var(--danger-bg); }
+
+        .btn-stop { border-color: #f59e0b; color: #f59e0b; display: none; }
+        .btn-stop:hover { background: rgba(245,158,11,0.1); }
+        .btn-stop.visible { display: inline-flex; }
+
+        .btn-record.recording {
+            background: var(--danger-bg);
+            animation: pulse 1.2s infinite;
+        }
+
+        .btn-record.hidden { display: none; }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(248,113,113,0.3); }
+            50% { box-shadow: 0 0 0 8px rgba(248,113,113,0); }
+        }
+
+        .speech-result {
+            margin-top: 0.8rem;
+            padding: 1rem;
+            border: 1px solid var(--border);
+            font-size: 0.82rem;
+            display: none;
+        }
+
+        .speech-result.show { display: block; animation: fadeIn 0.3s ease; }
+        .speech-result.good { background: var(--success-bg); border-color: var(--success-border); color: var(--success); }
+        .speech-result.try-again { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn); }
+        .speech-result.bad { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger); }
+
+        .word-comparison { margin-top: 0.8rem; }
+        .word-comparison .comp-label {
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.4rem;
+            opacity: 0.6;
+        }
+        .word-comparison .comp-words {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem;
+            margin-bottom: 0.6rem;
+        }
+        .word-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.2rem;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid;
+        }
+        .word-box.word-correct { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+        .word-box.word-wrong { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); text-decoration: line-through; }
+        .word-box.word-missing { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-border); font-style: italic; }
+        .word-box.word-extra { background: rgba(168,85,247,0.1); color: #c084fc; border-color: rgba(168,85,247,0.25); }
+        .word-box .word-icon { font-size: 0.7rem; }
+        .speech-suggestion {
+            margin-top: 0.6rem;
+            padding: 0.6rem 0.8rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            font-size: 0.78rem;
+        }
+        .speech-suggestion strong { color: var(--gold); }
+
+        /* ===== FILL BLANKS ===== */
+        .fill-blank-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .fill-blank-sentence {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            line-height: 2;
+            color: var(--text);
+        }
+
+        .blank-input {
+            display: inline-block;
+            border: none;
+            border-bottom: 1px solid var(--gold);
+            background: transparent;
+            padding: 0.2rem 0.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--gold);
+            width: 140px;
+            text-align: center;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .blank-input:focus { border-bottom-color: var(--white); color: var(--white); }
+        .blank-input.correct { border-bottom-color: var(--success); color: var(--success); }
+        .blank-input.wrong { border-bottom-color: var(--danger); color: var(--danger); }
+
+        .fill-blank-hint {
+            font-size: 0.72rem;
+            color: var(--text-dim);
+            font-style: italic;
+        }
+
+        .check-btn { border-color: var(--gold); color: var(--gold); margin-top: 0.6rem; }
+
+        /* ===== DIALOGUE ===== */
+        .dialogue-container {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+        }
+
+        .dialogue-line {
+            display: flex;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+            align-items: flex-start;
+        }
+
+        .dialogue-line:last-child { margin-bottom: 0; }
+
+        .dialogue-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .avatar-agent { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .avatar-you { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(200,162,78,0.3); }
+        .avatar-staff { background: rgba(168,85,247,0.15); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+
+        .dialogue-bubble {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            font-size: 0.85rem;
+            flex: 1;
+        }
+
+        .dialogue-bubble.your-turn {
+            background: var(--gold-glow);
+            border: 1px solid rgba(200,162,78,0.2);
+        }
+
+        .dialogue-bubble .speaker {
+            font-size: 0.6rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.3rem;
+            color: var(--text-dim);
+        }
+
+        .dialogue-input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: var(--gold);
+            font-weight: 500;
+            outline: none;
+        }
+
+        .dialogue-input::placeholder { color: var(--text-dim); font-weight: 300; }
+
+        /* ===== QUIZ ===== */
+        .quiz-item { margin-bottom: 1.5rem; }
+        .quiz-question {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+            color: var(--text);
+        }
+
+        .quiz-options { display: grid; gap: 0.4rem; }
+
+        .quiz-option {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            padding: 0.8rem 1rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            color: var(--text);
+        }
+
+        .quiz-option:hover { border-color: var(--gold); }
+        .quiz-option.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); pointer-events: none; }
+        .quiz-option.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+
+        .quiz-option .option-letter {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.7rem;
+            flex-shrink: 0;
+            border: 1px solid var(--border);
+            color: var(--text-dim);
+        }
+
+        .quiz-option.correct .option-letter { background: var(--success); color: var(--black); border-color: var(--success); }
+        .quiz-option.wrong .option-letter { background: var(--danger); color: var(--black); border-color: var(--danger); }
+
+        /* ===== MEDIA CARDS ===== */
+        .media-grid { display: grid; gap: 0.6rem; }
+
+        .media-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            align-items: stretch;
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .media-card:hover { border-color: var(--border-light); transform: translateY(-1px); }
+
+        .media-thumb {
+            width: 80px;
+            min-height: 80px;
+            background-size: cover;
+            background-position: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .media-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .media-thumb.movie { background-image: url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=200&q=80'); }
+        .media-thumb.series { background-image: url('https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=200&q=80'); }
+        .media-thumb.podcast { background-image: url('https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=200&q=80'); }
+
+        .media-info { padding: 0.8rem 0.8rem 0.8rem 0; }
+        .media-info h5 { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.1rem; }
+        .media-info .media-type { font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); }
+        .media-info p { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.2rem; }
+        .media-info .media-tip { font-size: 0.7rem; color: var(--gold); font-weight: 500; margin-top: 0.3rem; }
+
+        /* ===== SCENÁRIO VISUAL ===== */
+        .scenario-visual {
+            width: 100%;
+            height: 140px;
+            background-size: cover;
+            background-position: center;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .scenario-visual::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, var(--bg-elevated) 0%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .sv-airport { background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=800&q=80'); }
+        .sv-hotel { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80'); }
+        .sv-transport { background-image: url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800&q=80'); }
+        .sv-restaurant { background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80'); }
+        .sv-emergency { background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=800&q=80'); }
+        .sv-shopping { background-image: url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80'); }
+
+        /* ===== PLAN TABLE ===== */
+        .plan-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 1rem;
+            font-size: 0.82rem;
+        }
+
+        .plan-table thead th {
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: rgba(200,162,78,0.06);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .plan-table td {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            color: var(--text-mid);
+        }
+
+        .plan-table tr:last-child td { border-bottom: none; }
+        .plan-table tbody tr:hover { background: rgba(255,255,255,0.02); }
+        .plan-table .time-cell { font-weight: 600; color: var(--gold); white-space: nowrap; width: 70px; }
+        .plan-table .activity-cell { font-weight: 600; color: var(--white); }
+
+        /* ===== HOMEWORK BOX ===== */
+        .homework-box {
+            background: var(--gold-glow);
+            border: 1px solid rgba(200,162,78,0.15);
+            padding: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .homework-box h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--gold);
+            margin-bottom: 0.6rem;
+        }
+
+        .homework-box ul { list-style: none; }
+        .homework-box li {
+            padding: 0.35rem 0;
+            font-size: 0.82rem;
+            color: var(--text-mid);
+            padding-left: 1.2rem;
+            position: relative;
+        }
+        .homework-box li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.7rem;
+            width: 6px;
+            height: 6px;
+            border: 1px solid var(--gold);
+        }
+
+        /* ===== TEACHER MATERIAL (Tab 3) ===== */
+        .teacher-lesson {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .teacher-hero {
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            position: relative;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .teacher-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.2) 100%);
+        }
+
+        .teacher-hero * { position: relative; z-index: 1; }
+
+        .teacher-hero h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1.2;
+        }
+
+        .teacher-hero .hero-sub {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            margin-top: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .teacher-body { padding: 2rem; }
+
+        .teacher-section { margin-bottom: 2rem; }
+
+        .teacher-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--white);
+        }
+
+        .teacher-section .phase-tag {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.55rem;
+            padding: 0.2rem 0.6rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .phase-warm { background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.3); }
+        .phase-vocab { background: rgba(59,130,246,0.12); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
+        .phase-express { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.3); }
+        .phase-practice { background: rgba(34,197,94,0.12); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+        .phase-wrap { background: rgba(244,63,94,0.12); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 0.8rem;
+        }
+
+        .vocab-table th {
+            padding: 0.6rem 1rem;
+            background: rgba(255,255,255,0.03);
+            text-align: left;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-dim);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .vocab-table td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            color: var(--text-mid);
+        }
+
+        .vocab-table .word-cell { font-weight: 600; color: var(--white); }
+
+        .audio-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid rgba(200,162,78,0.3);
+            padding: 0.25rem 0.6rem;
+            font-size: 0.7rem;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .audio-btn:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+        .expression-card {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--gold);
+            padding: 1rem 1.2rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .expression-card .eng { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+        .expression-card .ptbr { font-size: 0.82rem; color: var(--text-dim); margin-top: 0.1rem; }
+        .expression-card .context { font-size: 0.72rem; color: var(--text-dim); font-style: italic; margin-top: 0.3rem; opacity: 0.7; }
+
+        .roleplay-scenario {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .roleplay-scenario h5 { font-size: 0.88rem; font-weight: 600; color: var(--white); margin-bottom: 0.4rem; }
+        .roleplay-scenario .scenario-desc { font-size: 0.82rem; color: var(--text-dim); margin-bottom: 0.8rem; }
+
+        .teacher-tip {
+            background: var(--gold-glow);
+            border: 1px solid rgba(200,162,78,0.15);
+            padding: 1rem 1.2rem;
+            margin: 1rem 0;
+            font-size: 0.82rem;
+            color: var(--text-mid);
+        }
+
+        .teacher-tip strong { color: var(--gold); }
+
+        /* ===== NOTES ===== */
+        .notes-section { margin-top: 2.5rem; }
+        .notes-section h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--white);
+        }
+
+        .notes-textarea {
+            width: 100%;
+            min-height: 100px;
+            border: 1px solid var(--border);
+            background: var(--bg-input);
+            padding: 1rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: var(--text);
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s ease;
+            margin-bottom: 1rem;
+        }
+
+        .notes-textarea:focus { border-color: var(--gold); }
+        .notes-textarea::placeholder { color: var(--text-dim); }
+
+        /* ===== DRIVE LINK ===== */
+        .drive-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: transparent;
+            border: 1px solid var(--gold);
+            padding: 1rem;
+            margin-top: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--gold);
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        .drive-link:hover { background: var(--gold-dim); }
+
+        .reset-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+            margin-top: 2rem;
+            transition: all 0.2s ease;
+            letter-spacing: 0.5px;
+        }
+
+        .reset-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .header { min-height: 320px; padding: 2rem 1rem; }
+            .header h1 { font-size: 2rem; }
+            .lesson-header-img { width: 120px; }
+            .lesson-header-content h3 { font-size: 1.2rem; }
+            .vocab-grid { grid-template-columns: 1fr 1fr; }
+            .student-info { flex-direction: column; gap: 0.4rem; }
+            .teacher-body { padding: 1.2rem; }
+            .teacher-hero { height: 200px; }
+            .speech-controls { flex-direction: column; align-items: stretch; }
+            .btn { justify-content: center; }
+            .stamps-row { gap: 0.5rem; }
+            .stamp { width: 50px; height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<div class="header">
+    <div class="header-content">
+        <div class="passport-badge">TRAVEL ENGLISH PASSPORT</div>
+        <h1>Ziláudio Luiz Pereira</h1>
+        <div class="subtitle">Sua jornada rumo a independência no inglês para viagens</div>
+        <div class="student-info">
+            <span>Sorriso, MT</span>
+            <span>Nivel Pre-Intermediário</span>
+            <span>Foco Travel English</span>
+            <span>2x semana</span>
+        </div>
+        <div class="progress-passport">
+            <div class="progress-label">
+                <span>Progresso Geral</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-outer">
+                <div class="progress-bar-inner" id="progressBar"></div>
+            </div>
+        </div>
+        <div class="stamps-row">
+            <div class="stamp" id="stamp1" data-label="Aeroporto" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=200&q=80')"></div>
+            <div class="stamp" id="stamp2" data-label="Hotel" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=200&q=80')"></div>
+            <div class="stamp" id="stamp3" data-label="Transporte" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=200&q=80')"></div>
+            <div class="stamp" id="stamp4" data-label="Restaurante" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=200&q=80')"></div>
+            <div class="stamp" id="stamp5" data-label="Emergência" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=200&q=80')"></div>
+            <div class="stamp" id="stamp6" data-label="Compras" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=200&q=80')"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== CONTAINER ===== -->
+<div class="container">
+    <a href="plano-completo.html" style="display:flex;align-items:center;justify-content:center;gap:0.5rem;background:var(--gold-dim);border:1px solid rgba(200,162,78,0.3);padding:0.8rem;margin-bottom:1.5rem;text-decoration:none;color:var(--gold);font-size:0.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.2s ease;" onmouseover="this.style.background='rgba(200,162,78,0.2)'" onmouseout="this.style.background='var(--gold-dim)'">&#9733; Planejamento Pedagógico Completo</a>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('exercises')">Exercícios Extra</button>
+        <button class="tab-btn" onclick="switchTab('plan')">Plano de Aula</button>
+        <button class="tab-btn" onclick="switchTab('teacher')">Material do Professor</button>
+    </div>
+
+    <!-- ==================== TAB 1: EXERCÍCIOS EXTRA ==================== -->
+    <div class="tab-content active" id="tab-exercises">
+
+        <!-- AULA 1 -->
+        <div class="lesson-card" id="ex-lesson-1">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 01</div>
+                    <h3>At the Airport & Immigration</h3>
+                    <div class="lesson-desc">Aeroporto, check-in e imigração</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="1" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="1">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário do Aeroporto <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Clique na palavra em inglês e depois no significado em português para formar pares.</p>
+                    <div class="vocab-grid" id="vocab-match-1">
+                        <div class="vocab-item" data-pair="a1" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Boarding Pass<span class="vocab-eng">Cartao de embarque</span></div>
+                        <div class="vocab-item" data-pair="a2" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Alfândega</div>
+                        <div class="vocab-item" data-pair="a2" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Customs<span class="vocab-eng">Alfândega</span></div>
+                        <div class="vocab-item" data-pair="a1" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Cartao de embarque</div>
+                        <div class="vocab-item" data-pair="a3" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Gate<span class="vocab-eng">Portão de embarque</span></div>
+                        <div class="vocab-item" data-pair="a4" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Passaporte</div>
+                        <div class="vocab-item" data-pair="a4" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Passport<span class="vocab-eng">Passaporte</span></div>
+                        <div class="vocab-item" data-pair="a3" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Portão de embarque</div>
+                        <div class="vocab-item" data-pair="a5" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Luggage<span class="vocab-eng">Bagagem</span></div>
+                        <div class="vocab-item" data-pair="a6" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Escala</div>
+                        <div class="vocab-item" data-pair="a6" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Layover<span class="vocab-eng">Escala</span></div>
+                        <div class="vocab-item" data-pair="a5" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Bagagem</div>
+                        <div class="vocab-item" data-pair="a7" data-type="en" onclick="selectVocab(this,'vocab-match-1')">Baggage claim<span class="vocab-eng">Esteira de bagagem</span></div>
+                        <div class="vocab-item" data-pair="a7" data-type="pt" onclick="selectVocab(this,'vocab-match-1')">Esteira de bagagem</div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Ouça a frase, depois grave você falando. O sistema vai comparar sua pronúncia.</p>
+                    <div class="speech-card" data-phrase="I have a reservation for a flight to Miami">
+                        <div class="speech-phrase">I have a reservation for a flight to Miami.</div>
+                        <div class="speech-translation">Eu tenho uma reserva para um voo para Miami.</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Where is gate number twelve?">
+                        <div class="speech-phrase">Where is gate number twelve?</div>
+                        <div class="speech-translation">Onde fica o portão número doze?</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="I'm here on vacation for ten days">
+                        <div class="speech-phrase">I'm here on vacation for ten days.</div>
+                        <div class="speech-translation">Estou aqui de férias por dez dias.</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Do you have a return ticket?">
+                        <div class="speech-phrase">Do you have a return ticket?</div>
+                        <div class="speech-translation">Você tem passagem de volta?</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Are you traveling alone or with others?">
+                        <div class="speech-phrase">Are you traveling alone or with others?</div>
+                        <div class="speech-translation">Você está viajando sozinho ou com outras pessoas?</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Do you have a hotel reservation?">
+                        <div class="speech-phrase">Do you have a hotel reservation?</div>
+                        <div class="speech-translation">Você tem reserva de hotel?</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Nothing to declare">
+                        <div class="speech-phrase">Nothing to declare.</div>
+                        <div class="speech-translation">Nada a declarar. <em style="color:var(--gold);font-size:0.75rem;">(Customs — dito ao customs officer na alfândega, não na imigração)</em></div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                    <div class="speech-card" data-phrase="Where is the baggage claim?">
+                        <div class="speech-phrase">Where is the baggage claim?</div>
+                        <div class="speech-translation">Onde fica a esteira de bagagem?</div>
+                        <div class="speech-controls">
+                            <button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button>
+                            <button class="btn btn-record" onclick="startRecording(this)">&#9679; Iniciar Gravacao</button>
+                            <button class="btn btn-stop" onclick="stopRecording(this)">&#9632; Finalizar Gravacao</button>
+                        </div>
+                        <div class="speech-result"></div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Complete as Frases <span class="badge badge-practice">Prática</span></h4>
+                    <div class="fill-blank-item">
+                        <div class="fill-blank-sentence">I need to check <input class="blank-input" data-answer="in" placeholder="___"> for my flight to New York.</div>
+                        <div class="fill-blank-hint">Dica: o que você faz ao chegar no aeroporto antes do voo?</div>
+                        <button class="btn check-btn" onclick="checkBlank(this)">Verificar</button>
+                    </div>
+                    <div class="fill-blank-item">
+                        <div class="fill-blank-sentence">Can I see your <input class="blank-input" data-answer="passport" placeholder="___"> and boarding pass, please?</div>
+                        <div class="fill-blank-hint">Dica: documento de viagem internacional</div>
+                        <button class="btn check-btn" onclick="checkBlank(this)">Verificar</button>
+                    </div>
+                    <div class="fill-blank-item">
+                        <div class="fill-blank-sentence">My <input class="blank-input" data-answer="luggage" placeholder="___"> is too heavy. I need to remove some items.</div>
+                        <div class="fill-blank-hint">Dica: suas malas</div>
+                        <button class="btn check-btn" onclick="checkBlank(this)">Verificar</button>
+                    </div>
+                    <div class="fill-blank-item">
+                        <div class="fill-blank-sentence">The flight has a <input class="blank-input" data-answer="layover" placeholder="___"> in Panama City.</div>
+                        <div class="fill-blank-hint">Dica: parada intermediária no voo</div>
+                        <button class="btn check-btn" onclick="checkBlank(this)">Verificar</button>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Quiz de Situações <span class="badge badge-quiz">Quiz</span></h4>
+                    <div class="quiz-item">
+                        <div class="quiz-question">O agente de imigração pergunta: "What is the purpose of your visit?" O que você responde?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> I come from Brazil.</div>
+                            <div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">B</span> I'm here on vacation.</div>
+                            <div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> My name is Ziláudio.</div>
+                        </div>
+                    </div>
+                    <div class="quiz-item">
+                        <div class="quiz-question">Voce não encontra sua mala na esteira. O que dizer no balcão?</div>
+                        <div class="quiz-options">
+                            <div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> Where is my hotel?</div>
+                            <div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> I want to go home.</div>
+                            <div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">C</span> My luggage is missing. Can you help me?</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Simule o Dialogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-airport"></div>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Voce está na imigração dos EUA. Complete suas falas:</p>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Good afternoon. Passport, please.<button class="audio-btn" onclick="speakText('Good afternoon. Passport, please.', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="here you go" placeholder="Entregue o passaporte... (Here you go)" oninput="checkDialogue(this)"></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>What is the purpose of your visit?<button class="audio-btn" onclick="speakText('What is the purpose of your visit?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i'm here on vacation" placeholder="Diga o motivo da viagem..." oninput="checkDialogue(this)"></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>How long will you be staying?<button class="audio-btn" onclick="speakText('How long will you be staying?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="ten days" placeholder="Quanto tempo? (X days)" oninput="checkDialogue(this)"></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Do you have a return ticket?<button class="audio-btn" onclick="speakText('Do you have a return ticket?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="yes i do" placeholder="Confirme a passagem de volta..." oninput="checkDialogue(this)"></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Are you traveling alone or with others?<button class="audio-btn" onclick="speakText('Are you traveling alone or with others?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i'm traveling alone" placeholder="Sozinho ou acompanhado..." oninput="checkDialogue(this)"></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-agent">IO</div>
+                            <div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Do you have a hotel reservation?<button class="audio-btn" onclick="speakText('Do you have a hotel reservation?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                        </div>
+                        <div class="dialogue-line">
+                            <div class="dialogue-avatar avatar-you">ZP</div>
+                            <div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="yes i'm staying at" placeholder="Diga o hotel... (Yes, I'm staying at...)" oninput="checkDialogue(this)"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card">
+                            <div class="media-thumb movie"></div>
+                            <div class="media-info"><div class="media-type">Filme</div><h5>The Terminal (2004)</h5><p>Tom Hanks preso no aeroporto JFK. Vocabulário perfeito de aeroporto e imigração.</p><div class="media-tip">Assista com legendas em inglês</div></div>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-thumb podcast"></div>
+                            <div class="media-info"><div class="media-type">Podcast</div><h5>Travel English by Espresso English</h5><p>Episódios curtos sobre inglês para viagens. Ótimo para ouvir no carro.</p><div class="media-tip">Comece pelo episódio "At the Airport"</div></div>
+                        </div>
+                        <div class="media-card">
+                            <div class="media-thumb series"></div>
+                            <div class="media-info"><div class="media-type">Serie</div><h5>Emily in Paris (Netflix)</h5><p>Americana vivendo no exterior. Linguagem simples e situações de viagem reais.</p><div class="media-tip">Foque nos dialogos do dia a dia</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AULA 2 -->
+        <div class="lesson-card" id="ex-lesson-2">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 02</div>
+                    <h3>Hotel Check-in & Check-out</h3>
+                    <div class="lesson-desc">Reservas, pedidos e problemas no hotel</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="2" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="2">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário do Hotel <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Conecte os pares inglês/português.</p>
+                    <div class="vocab-grid" id="vocab-match-2">
+                        <div class="vocab-item" data-pair="b1" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Room key<span class="vocab-eng">Chave do quarto</span></div>
+                        <div class="vocab-item" data-pair="b2" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Recepcionista</div>
+                        <div class="vocab-item" data-pair="b3" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Breakfast included<span class="vocab-eng">Café da manhã incluso</span></div>
+                        <div class="vocab-item" data-pair="b1" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Chave do quarto</div>
+                        <div class="vocab-item" data-pair="b2" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Front desk clerk<span class="vocab-eng">Recepcionista</span></div>
+                        <div class="vocab-item" data-pair="b4" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Andar / Piso</div>
+                        <div class="vocab-item" data-pair="b4" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Floor<span class="vocab-eng">Andar / Piso</span></div>
+                        <div class="vocab-item" data-pair="b3" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Café da manhã incluso</div>
+                        <div class="vocab-item" data-pair="b5" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Late checkout<span class="vocab-eng">Saída tardia</span></div>
+                        <div class="vocab-item" data-pair="b6" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Piscina</div>
+                        <div class="vocab-item" data-pair="b6" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Swimming pool<span class="vocab-eng">Piscina</span></div>
+                        <div class="vocab-item" data-pair="b5" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Saída tardia</div>
+                        <div class="vocab-item" data-pair="b7" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Early check-in<span class="vocab-eng">Check-in antecipado</span></div>
+                        <div class="vocab-item" data-pair="b7" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Check-in antecipado</div>
+                        <div class="vocab-item" data-pair="b8" data-type="en" onclick="selectVocab(this,'vocab-match-2')">Booking<span class="vocab-eng">Reserva</span></div>
+                        <div class="vocab-item" data-pair="b8" data-type="pt" onclick="selectVocab(this,'vocab-match-2')">Reserva</div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <div class="speech-card" data-phrase="I have a reservation under the name Pereira"><div class="speech-phrase">I have a reservation under the name Pereira.</div><div class="speech-translation">Tenho uma reserva no nome Pereira.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Could I get a room with a view, please?"><div class="speech-phrase">Could I get a room with a view, please?</div><div class="speech-translation">Poderia me dar um quarto com vista, por favor?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="What time is checkout?"><div class="speech-phrase">What time is checkout?</div><div class="speech-translation">Que horas e o checkout?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="The air conditioning is not working in my room"><div class="speech-phrase">The air conditioning is not working in my room.</div><div class="speech-translation">O ar condicionado não está funcionando no meu quarto.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="What's your booking number?"><div class="speech-phrase">What's your booking number?</div><div class="speech-translation">Qual é o número da sua reserva?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I booked a double room"><div class="speech-phrase">I booked a double room.</div><div class="speech-translation">Eu reservei um quarto de casal.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Is early check-in available?"><div class="speech-phrase">Is early check-in available?</div><div class="speech-translation">É possível fazer check-in antecipado?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Complete as Frases <span class="badge badge-practice">Prática</span></h4>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">I'd like to <input class="blank-input" data-answer="check in" placeholder="___"> , please. I have a reservation.</div><div class="fill-blank-hint">Dica: processo de entrada no hotel</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Is <input class="blank-input" data-answer="breakfast" placeholder="___"> included in the room rate?</div><div class="fill-blank-hint">Dica: refeição da manhã/div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Could I get a <input class="blank-input" data-answer="late checkout" placeholder="___"> tomorrow?</div><div class="fill-blank-hint">Dica: sair mais tarde do hotel</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Quiz de Situações <span class="badge badge-quiz">Quiz</span></h4>
+                    <div class="quiz-item"><div class="quiz-question">O chuveiro do seu quarto não funciona. O que dizer na recepção?</div><div class="quiz-options"><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">A</span> Excuse me, the shower isn't working. Could someone take a look?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> I want water now!</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> Where is the swimming pool?</div></div></div>
+                    <div class="quiz-item"><div class="quiz-question">Voce quer pedir toalhas extras. Qual a melhor forma?</div><div class="quiz-options"><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> Give me towels!</div><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">B</span> Could I have some extra towels, please?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> I need to check out.</div></div></div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Simule o Dialogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-hotel"></div>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Voce chegou no hotel em Miami. Faca o check-in:</p>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">FD</div><div class="dialogue-bubble"><div class="speaker">Front Desk</div>Welcome! Do you have a reservation?<button class="audio-btn" onclick="speakText('Welcome! Do you have a reservation?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="yes i have a reservation" placeholder="Confirme sua reserva..." oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">FD</div><div class="dialogue-bubble"><div class="speaker">Front Desk</div>What name is the reservation under?<button class="audio-btn" onclick="speakText('What name is the reservation under?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="pereira" placeholder="Diga seu sobrenome..." oninput="checkDialogue(this)"></div></div>
+                    </div>
+                </div>
+
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card"><div class="media-thumb series"></div><div class="media-info"><div class="media-type">Serie</div><h5>The White Lotus (HBO)</h5><p>Drama em resort de luxo. Perfeito para vocabulário de hotel.</p><div class="media-tip">Preste atenção nas interacoes com a equipe</div></div></div>
+                        <div class="media-card"><div class="media-thumb podcast"></div><div class="media-info"><div class="media-type">Podcast</div><h5>All Ears English - Travel Episodes</h5><p>Dicas práticas de inglês para hotel e hospedagem.</p><div class="media-tip">Busque "hotel English" nos episódios</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AULA 3 -->
+        <div class="lesson-card" id="ex-lesson-3">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 03</div>
+                    <h3>Getting Around — Transportation</h3>
+                    <div class="lesson-desc">Taxi, metro, ônibus e pedindo direções</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="3" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="3">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário de Transporte <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <div class="vocab-grid" id="vocab-match-3">
+                        <div class="vocab-item" data-pair="c1" data-type="en" onclick="selectVocab(this,'vocab-match-3')">Subway<span class="vocab-eng">Metro</span></div>
+                        <div class="vocab-item" data-pair="c2" data-type="pt" onclick="selectVocab(this,'vocab-match-3')">Esquina</div>
+                        <div class="vocab-item" data-pair="c3" data-type="en" onclick="selectVocab(this,'vocab-match-3')">Bus stop<span class="vocab-eng">Ponto de ônibus</span></div>
+                        <div class="vocab-item" data-pair="c1" data-type="pt" onclick="selectVocab(this,'vocab-match-3')">Metro</div>
+                        <div class="vocab-item" data-pair="c2" data-type="en" onclick="selectVocab(this,'vocab-match-3')">Corner<span class="vocab-eng">Esquina</span></div>
+                        <div class="vocab-item" data-pair="c4" data-type="pt" onclick="selectVocab(this,'vocab-match-3')">Quadra / Bloco</div>
+                        <div class="vocab-item" data-pair="c4" data-type="en" onclick="selectVocab(this,'vocab-match-3')">Block<span class="vocab-eng">Quadra / Bloco</span></div>
+                        <div class="vocab-item" data-pair="c3" data-type="pt" onclick="selectVocab(this,'vocab-match-3')">Ponto de ônibus</div>
+                        <div class="vocab-item" data-pair="c5" data-type="en" onclick="selectVocab(this,'vocab-match-3')">Meter<span class="vocab-eng">Taxímetro</span></div>
+                        <div class="vocab-item" data-pair="c5" data-type="pt" onclick="selectVocab(this,'vocab-match-3')">Taxímetro</div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <div class="speech-card" data-phrase="Excuse me, how do I get to Times Square?"><div class="speech-phrase">Excuse me, how do I get to Times Square?</div><div class="speech-translation">Com licença, como chego na Times Square?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Can you take me to the airport, please?"><div class="speech-phrase">Can you take me to the airport, please?</div><div class="speech-translation">Pode me levar ao aeroporto, por favor?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Is it far from here? Can I walk?"><div class="speech-phrase">Is it far from here? Can I walk?</div><div class="speech-translation">E longe daqui? Posso ir a pe?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Can you turn on the meter, please?"><div class="speech-phrase">Can you turn on the meter, please?</div><div class="speech-translation">Pode ligar o taxímetro, por favor?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Complete as Frases <span class="badge badge-practice">Prática</span></h4>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Turn <input class="blank-input" data-answer="left" placeholder="___"> at the next corner, and the museum is on your right.</div><div class="fill-blank-hint">Dica: direção oposta de "right"</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">The restaurant is two <input class="blank-input" data-answer="blocks" placeholder="___"> away from here.</div><div class="fill-blank-hint">Dica: unidade de distância em cidades americanas</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">I need to take the <input class="blank-input" data-answer="subway" placeholder="___"> to downtown.</div><div class="fill-blank-hint">Dica: transporte subterrâneo</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Simule o Dialogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-transport"></div>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">TD</div><div class="dialogue-bubble"><div class="speaker">Taxi Driver</div>Where to?<button class="audio-btn" onclick="speakText('Where to?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="to the hilton hotel" placeholder="Diga o destino..." oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">TD</div><div class="dialogue-bubble"><div class="speaker">Taxi Driver</div>Sure. Do you know the address?<button class="audio-btn" onclick="speakText('Sure. Do you know the address?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i have it on my phone" placeholder="Mostre o endereco..." oninput="checkDialogue(this)"></div></div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card"><div class="media-thumb movie"></div><div class="media-info"><div class="media-type">Filme</div><h5>Lost in Translation (2003)</h5><p>Americanos perdidos em Tóquio. Perfeito para entender desafios de comunicação.</p><div class="media-tip">Note como pedem direções e informações</div></div></div>
+                        <div class="media-card"><div class="media-thumb podcast"></div><div class="media-info"><div class="media-type">Podcast</div><h5>6 Minute English - BBC</h5><p>Episódios rápidos. Busque por "travel" e "transport".</p><div class="media-tip">Ideal para treinar listening curto</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AULA 4 -->
+        <div class="lesson-card" id="ex-lesson-4">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 04</div>
+                    <h3>Restaurants & Ordering Food</h3>
+                    <div class="lesson-desc">Pedir comida, fazer reservas e pagar a conta</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="4" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="4">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário de Restaurante <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <div class="vocab-grid" id="vocab-match-4">
+                        <div class="vocab-item" data-pair="d1" data-type="en" onclick="selectVocab(this,'vocab-match-4')">Menu<span class="vocab-eng">Cardápio</span></div>
+                        <div class="vocab-item" data-pair="d2" data-type="pt" onclick="selectVocab(this,'vocab-match-4')">Gorjeta</div>
+                        <div class="vocab-item" data-pair="d3" data-type="en" onclick="selectVocab(this,'vocab-match-4')">Appetizer<span class="vocab-eng">Entrada</span></div>
+                        <div class="vocab-item" data-pair="d1" data-type="pt" onclick="selectVocab(this,'vocab-match-4')">Cardápio</div>
+                        <div class="vocab-item" data-pair="d2" data-type="en" onclick="selectVocab(this,'vocab-match-4')">Tip<span class="vocab-eng">Gorjeta</span></div>
+                        <div class="vocab-item" data-pair="d4" data-type="pt" onclick="selectVocab(this,'vocab-match-4')">Conta</div>
+                        <div class="vocab-item" data-pair="d4" data-type="en" onclick="selectVocab(this,'vocab-match-4')">Check / Bill<span class="vocab-eng">Conta</span></div>
+                        <div class="vocab-item" data-pair="d3" data-type="pt" onclick="selectVocab(this,'vocab-match-4')">Entrada</div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <div class="speech-card" data-phrase="I'd like a table for two, please"><div class="speech-phrase">I'd like a table for two, please.</div><div class="speech-translation">Gostaria de uma mesa para dois, por favor.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Could I have the check, please?"><div class="speech-phrase">Could I have the check, please?</div><div class="speech-translation">Pode trazer a conta, por favor?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I'll have the grilled chicken with a side of salad"><div class="speech-phrase">I'll have the grilled chicken with a side of salad.</div><div class="speech-translation">Vou querer o frango grelhado com salada.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Would you like anything else?"><div class="speech-phrase">Would you like anything else?</div><div class="speech-translation">Gostaria de mais alguma coisa?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Quiz de Situações <span class="badge badge-quiz">Quiz</span></h4>
+                    <div class="quiz-item"><div class="quiz-question">O garçom pergunta "Are you ready to order?" e você ainda não decidiu. O que dizer?</div><div class="quiz-options"><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">A</span> Could you give me a few more minutes, please?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> No, go away.</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> I want the check.</div></div></div>
+                    <div class="quiz-item"><div class="quiz-question">Nos EUA, qual a gorjeta padrão em restaurantes?</div><div class="quiz-options"><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> 5%</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> Gorjeta não e necessária</div><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">C</span> 15-20%</div></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Simule o Dialogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-restaurant"></div>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">W</div><div class="dialogue-bubble"><div class="speaker">Waiter</div>Hi! Welcome. How many in your party?<button class="audio-btn" onclick="speakText('Hi! Welcome. How many in your party?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="two" placeholder="Quantas pessoas..." oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">W</div><div class="dialogue-bubble"><div class="speaker">Waiter</div>Are you ready to order?<button class="audio-btn" onclick="speakText('Are you ready to order?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i'll have" placeholder="Faca seu pedido... (I'll have the...)" oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">W</div><div class="dialogue-bubble"><div class="speaker">Waiter</div>Would you like anything else?<button class="audio-btn" onclick="speakText('Would you like anything else?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="no" placeholder="Precisa de algo mais? (No, thank you / Yes...)" oninput="checkDialogue(this)"></div></div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card"><div class="media-thumb movie"></div><div class="media-info"><div class="media-type">Filme</div><h5>Julie & Julia (2009)</h5><p>Mundo da gastronomia. Ótimo vocabulário de comida.</p><div class="media-tip">Anote os nomes dos pratos em inglês</div></div></div>
+                        <div class="media-card"><div class="media-thumb series"></div><div class="media-info"><div class="media-type">Serie</div><h5>The Bear (Hulu/Disney+)</h5><p>Drama em cozinha de restaurante. Linguagem do dia a dia.</p><div class="media-tip">Foco no vocabulário de comida</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AULA 5 -->
+        <div class="lesson-card" id="ex-lesson-5">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 05</div>
+                    <h3>Emergencies & Health</h3>
+                    <div class="lesson-desc">Emergências, farmácia, médico e seguro</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="5" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="5">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário de Emergência & Saúde <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <div class="vocab-grid" id="vocab-match-5">
+                        <div class="vocab-item" data-pair="e1" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Pharmacy<span class="vocab-eng">Farmácia</span></div>
+                        <div class="vocab-item" data-pair="e2" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Febre</div>
+                        <div class="vocab-item" data-pair="e3" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Headache<span class="vocab-eng">Dor de cabeça</span></div>
+                        <div class="vocab-item" data-pair="e1" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Farmácia</div>
+                        <div class="vocab-item" data-pair="e2" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Fever<span class="vocab-eng">Febre</span></div>
+                        <div class="vocab-item" data-pair="e4" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Hospital</div>
+                        <div class="vocab-item" data-pair="e4" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Hospital<span class="vocab-eng">Hospital</span></div>
+                        <div class="vocab-item" data-pair="e3" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Dor de cabeça</div>
+                        <div class="vocab-item" data-pair="e5" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Cough<span class="vocab-eng">Tosse</span></div>
+                        <div class="vocab-item" data-pair="e5" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Tosse</div>
+                        <div class="vocab-item" data-pair="e6" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Flu<span class="vocab-eng">Gripe</span></div>
+                        <div class="vocab-item" data-pair="e6" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Gripe</div>
+                        <div class="vocab-item" data-pair="e7" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Sore throat<span class="vocab-eng">Dor de garganta</span></div>
+                        <div class="vocab-item" data-pair="e7" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Dor de garganta</div>
+                        <div class="vocab-item" data-pair="e8" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Diarrhea<span class="vocab-eng">Diarreia</span></div>
+                        <div class="vocab-item" data-pair="e8" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Diarreia</div>
+                        <div class="vocab-item" data-pair="e9" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Prescription<span class="vocab-eng">Receita médica</span></div>
+                        <div class="vocab-item" data-pair="e9" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Receita médica</div>
+                        <div class="vocab-item" data-pair="e10" data-type="en" onclick="selectVocab(this,'vocab-match-5')">Insurance<span class="vocab-eng">Seguro</span></div>
+                        <div class="vocab-item" data-pair="e10" data-type="pt" onclick="selectVocab(this,'vocab-match-5')">Seguro</div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <div class="speech-card" data-phrase="I need help, please. It's an emergency."><div class="speech-phrase">I need help, please. It's an emergency.</div><div class="speech-translation">Preciso de ajuda, por favor. É uma emergência.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I'm looking for medicine for a headache"><div class="speech-phrase">I'm looking for medicine for a headache.</div><div class="speech-translation">Estou procurando remédio para dor de cabeça.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I have a fever and a sore throat"><div class="speech-phrase">I have a fever and a sore throat.</div><div class="speech-translation">Estou com febre e dor de garganta.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Do I need a prescription for this medicine?"><div class="speech-phrase">Do I need a prescription for this medicine?</div><div class="speech-translation">Preciso de receita médica para este remédio?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I have travel insurance"><div class="speech-phrase">I have travel insurance.</div><div class="speech-translation">Eu tenho seguro viagem.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Complete as Frases <span class="badge badge-practice">Prática</span></h4>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">I have a <input class="blank-input" data-answer="fever" placeholder="___"> and need to see a doctor.</div><div class="fill-blank-hint">Dica: temperatura alta do corpo</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Do I need a <input class="blank-input" data-answer="prescription" placeholder="___"> for this medicine?</div><div class="fill-blank-hint">Dica: documento do médico para comprar remédio</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">I have travel <input class="blank-input" data-answer="insurance" placeholder="___"> . Here's my card.</div><div class="fill-blank-hint">Dica: proteção financeira para viagem</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Quiz de Situações <span class="badge badge-quiz">Quiz</span></h4>
+                    <div class="quiz-item"><div class="quiz-question">Você se sentiu mal e precisa ir ao médico. O que dizer no hotel?</div><div class="quiz-options"><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> I want food.</div><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">B</span> I'm not feeling well. Is there a doctor nearby?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> Where is the swimming pool?</div></div></div>
+                    <div class="quiz-item"><div class="quiz-question">O médico pergunta "How long have you felt this way?" O que ele quer saber?</div><div class="quiz-options"><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> Sua idade</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> Onde você mora</div><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">C</span> Há quanto tempo você está se sentindo assim</div></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Simule o Diálogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-emergency"></div>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Você está no consultório médico:</p>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">Dr</div><div class="dialogue-bubble"><div class="speaker">Doctor</div>What seems to be the problem?<button class="audio-btn" onclick="speakText('What seems to be the problem?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i have a fever" placeholder="Descreva seus sintomas..." oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">Dr</div><div class="dialogue-bubble"><div class="speaker">Doctor</div>How long have you felt this way?<button class="audio-btn" onclick="speakText('How long have you felt this way?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="since yesterday" placeholder="Desde quando? (Since...)" oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">Dr</div><div class="dialogue-bubble"><div class="speaker">Doctor</div>When did this symptom start?<button class="audio-btn" onclick="speakText('When did this symptom start?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="yesterday" placeholder="Quando começou..." oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">Dr</div><div class="dialogue-bubble"><div class="speaker">Doctor</div>Do you have a fever?<button class="audio-btn" onclick="speakText('Do you have a fever?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="yes" placeholder="Sim ou não..." oninput="checkDialogue(this)"></div></div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card"><div class="media-thumb series"></div><div class="media-info"><div class="media-type">Serie</div><h5>Grey's Anatomy</h5><p>Drama médico. Vocabulário de hospital e emergência.</p><div class="media-tip">Foque nas cenas de atendimento ao paciente</div></div></div>
+                        <div class="media-card"><div class="media-thumb podcast"></div><div class="media-info"><div class="media-type">Podcast</div><h5>English Class 101 - Survival Phrases</h5><p>Frases de sobrevivência para viajantes. Episódios curtos.</p><div class="media-tip">Escute o módulo "Emergency English"</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AULA 6 -->
+        <div class="lesson-card" id="ex-lesson-6">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 06</div>
+                    <h3>Shopping & Souvenirs</h3>
+                    <div class="lesson-desc">Compras, trocas, reembolso e tax-free</div>
+                    <div class="lesson-progress-mini">
+                        <div class="mini-bar"><div class="mini-bar-fill" data-lesson-progress="6" style="width:0%"></div></div>
+                        <span class="mini-percent" data-lesson-pct="6">0%</span>
+                    </div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <div class="exercise-section">
+                    <h4>Vocabulário de Compras <span class="badge badge-vocab">Vocabulário</span></h4>
+                    <div class="vocab-grid" id="vocab-match-6">
+                        <div class="vocab-item" data-pair="f1" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Sale<span class="vocab-eng">Promoção</span></div>
+                        <div class="vocab-item" data-pair="f2" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Reembolso</div>
+                        <div class="vocab-item" data-pair="f3" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Size<span class="vocab-eng">Tamanho</span></div>
+                        <div class="vocab-item" data-pair="f1" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Promoção</div>
+                        <div class="vocab-item" data-pair="f2" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Refund<span class="vocab-eng">Reembolso</span></div>
+                        <div class="vocab-item" data-pair="f4" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Devolução</div>
+                        <div class="vocab-item" data-pair="f4" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Return<span class="vocab-eng">Devolução</span></div>
+                        <div class="vocab-item" data-pair="f3" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Tamanho</div>
+                        <div class="vocab-item" data-pair="f5" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Shopping cart<span class="vocab-eng">Carrinho de compras</span></div>
+                        <div class="vocab-item" data-pair="f5" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Carrinho de compras</div>
+                        <div class="vocab-item" data-pair="f6" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Basket<span class="vocab-eng">Cesta</span></div>
+                        <div class="vocab-item" data-pair="f6" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Cesta</div>
+                        <div class="vocab-item" data-pair="f7" data-type="en" onclick="selectVocab(this,'vocab-match-6')">Discount<span class="vocab-eng">Desconto</span></div>
+                        <div class="vocab-item" data-pair="f7" data-type="pt" onclick="selectVocab(this,'vocab-match-6')">Desconto</div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Treino de Pronúncia <span class="badge badge-speak">Fala</span></h4>
+                    <div class="speech-card" data-phrase="Do you have this in a larger size?"><div class="speech-phrase">Do you have this in a larger size?</div><div class="speech-translation">Você tem isso em um tamanho maior?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="How much does this cost?"><div class="speech-phrase">How much does this cost?</div><div class="speech-translation">Quanto custa isso?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Do you offer tax-free shopping?"><div class="speech-phrase">Do you offer tax-free shopping?</div><div class="speech-translation">Vocês oferecem compras tax-free?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="Where is the checkout?"><div class="speech-phrase">Where is the checkout / cashier?</div><div class="speech-translation">Onde fica o caixa?</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                    <div class="speech-card" data-phrase="I'd like to return this and get a refund"><div class="speech-phrase">I'd like to return this and get a refund.</div><div class="speech-translation">Gostaria de devolver isso e receber reembolso.</div><div class="speech-controls"><button class="btn btn-listen" onclick="speakPhrase(this)">&#9654; Ouvir</button><button class="btn btn-record" onclick="startRecording(this)">&#9679; Gravar</button></div><div class="speech-result"></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Complete as Frases <span class="badge badge-practice">Prática</span></h4>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Is this item on <input class="blank-input" data-answer="sale" placeholder="___"> ?</div><div class="fill-blank-hint">Dica: promoção</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">I'd like a <input class="blank-input" data-answer="refund" placeholder="___"> for this item, please.</div><div class="fill-blank-hint">Dica: devolução do dinheiro</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                    <div class="fill-blank-item"><div class="fill-blank-sentence">Where is the <input class="blank-input" data-answer="cashier" placeholder="___"> ?</div><div class="fill-blank-hint">Dica: pessoa que registra a compra</div><button class="btn check-btn" onclick="checkBlank(this)">Verificar</button></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Quiz de Situações <span class="badge badge-quiz">Quiz</span></h4>
+                    <div class="quiz-item"><div class="quiz-question">Na loja, você quer experimentar uma roupa. O que perguntar?</div><div class="quiz-options"><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">A</span> Give me this shirt.</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> How much is the hotel?</div><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">C</span> Can I try this on? Where is the fitting room?</div></div></div>
+                    <div class="quiz-item"><div class="quiz-question">Você quer saber se a loja faz tax-free. O que perguntar?</div><div class="quiz-options"><div class="quiz-option" data-correct="true" onclick="selectQuiz(this)"><span class="option-letter">A</span> Do you offer tax-free shopping?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">B</span> Can I have a discount?</div><div class="quiz-option" data-correct="false" onclick="selectQuiz(this)"><span class="option-letter">C</span> Where is the pharmacy?</div></div></div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Simule o Diálogo <span class="badge badge-practice">Conversação</span></h4>
+                    <div class="scenario-visual sv-shopping"></div>
+                    <p style="font-size:0.78rem;color:var(--text-dim);margin-bottom:1rem;">Você está em uma loja nos EUA:</p>
+                    <div class="dialogue-container">
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">SA</div><div class="dialogue-bubble"><div class="speaker">Sales Assistant</div>Hi! Can I help you find anything?<button class="audio-btn" onclick="speakText('Hi! Can I help you find anything?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="i'm looking for" placeholder="O que procura... (I'm looking for...)" oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">SA</div><div class="dialogue-bubble"><div class="speaker">Sales Assistant</div>What size are you?<button class="audio-btn" onclick="speakText('What size are you?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="medium" placeholder="Seu tamanho... (Small/Medium/Large)" oninput="checkDialogue(this)"></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-staff">SA</div><div class="dialogue-bubble"><div class="speaker">Sales Assistant</div>Would you like anything else?<button class="audio-btn" onclick="speakText('Would you like anything else?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div></div>
+                        <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble your-turn"><div class="speaker">Voce</div><input class="dialogue-input" data-answer="where is the checkout" placeholder="Onde fica o caixa..." oninput="checkDialogue(this)"></div></div>
+                    </div>
+                </div>
+                <div class="exercise-section">
+                    <h4>Para Assistir & Ouvir <span class="badge badge-media">Mídia</span></h4>
+                    <div class="media-grid">
+                        <div class="media-card"><div class="media-thumb movie"></div><div class="media-info"><div class="media-type">Filme</div><h5>Confessions of a Shopaholic (2009)</h5><p>Comédia sobre compras em Nova York. Vocabulário de lojas e preços.</p><div class="media-tip">Anote as expressões usadas nas lojas</div></div></div>
+                        <div class="media-card"><div class="media-thumb series"></div><div class="media-info"><div class="media-type">Serie</div><h5>Emily in Paris (Netflix)</h5><p>Moda e compras em Paris. Vocabulário de lojas e estilo.</p><div class="media-tip">Foque nas cenas de compras</div></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="notes-section">
+            <h4>Anotações do Professor</h4>
+            <textarea class="notes-textarea" id="teacherNotes" placeholder="Feedback e observacoes do professor..." oninput="saveNotes()"></textarea>
+            <h4>Minhas Anotações</h4>
+            <textarea class="notes-textarea" id="studentNotes" placeholder="Suas anotações pessoais, dúvidas, palavras novas..." oninput="saveNotes()"></textarea>
+        </div>
+
+        <a class="drive-link" href="#" target="_blank" onclick="alert('Configure o link do Google Drive aqui!')">Abrir Pasta no Google Drive</a>
+        <button class="reset-btn" onclick="resetProgress()">Resetar Todo o Progresso</button>
+    </div>
+    </div>
+
+    <!-- ==================== TAB 2: PLANO DE AULA ==================== -->
+    <div class="tab-content" id="tab-plan">
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 01 &mdash; 60 min</div>
+                    <h3>At the Airport & Immigration</h3>
+                    <div class="lesson-desc">Vocabulário, expressões e simulação</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>"How was your week?" - Small talk básico. Professor modela frases.</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Boarding pass, gate, customs, luggage, layover, passport, baggage claim. Flashcards + pronúncia 3x cada.</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"I'm here on vacation", "I'm staying for X days", "Do you have a return ticket?", "Are you traveling alone?", "Do you have a hotel reservation?", "Where is the baggage claim?" Separar: "Nothing to declare" = Customs (alfândega).</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Listening & Repetition</td><td>Professor faz papel de immigration officer + customs officer. Separar os dois momentos. Foco: não travar ao ouvir palavra desconhecida.</td></tr>
+                    <tr><td class="time-cell">40-52 min</td><td class="activity-cell">Role-play Completo</td><td>Check-in aeroporto + imigração. Sem script. Usar tudo que aprendeu.</td></tr>
+                    <tr><td class="time-cell">52-60 min</td><td class="activity-cell">Wrap-up</td><td>Revisão pontos fortes. Orientar exercícios extras. Dever: "The Terminal" (30 min).</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa</h4><ul>
+                    <li>Completar exercícios da Aula 1 na plataforma</li>
+                    <li>Práticar pronúncia 3x com o treino de fala</li>
+                    <li>Assistir "The Terminal" (primeiros 30 min) com legendas em inglês</li>
+                    <li>Anotar 5 palavras novas do filme</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 02 &mdash; 60 min</div>
+                    <h3>Hotel Check-in & Check-out</h3>
+                    <div class="lesson-desc">Reservas, pedidos educados e resolução de problemas</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>Revisão Aula 1: "You just landed. Tell me about your flight."</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Reservation/booking, room key, front desk, floor, checkout, breakfast, towels, AC, early check-in.</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"I have a reservation under...", "What's your booking number?", "I booked a double room", "Is early check-in available?", "Could I get a late checkout?" Drill: Could vs Can vs I want.</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Problem Solving</td><td>Cenários: quarto errado, chuveiro quebrado, barulho. "Could you...?" e "Is it possible to...?"</td></tr>
+                    <tr><td class="time-cell">40-52 min</td><td class="activity-cell">Role-play Completo</td><td>Chegada + check-in + reclamação + checkout. Fluxo continuo.</td></tr>
+                    <tr><td class="time-cell">52-60 min</td><td class="activity-cell">Wrap-up</td><td>Destaque "polite requests". Orientar exercícios.</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa</h4><ul>
+                    <li>Completar exercícios da Aula 2</li>
+                    <li>Práticar 4 frases de pronúncia</li>
+                    <li>Assistir 1 episódio de "The White Lotus" com legendas em inglês</li>
+                    <li>Escrever 3 frases usando "Could I..."</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 03 &mdash; 60 min</div>
+                    <h3>Getting Around — Transportation</h3>
+                    <div class="lesson-desc">Taxi, metro, direções e localização</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>"You want to visit a museum. What do you do?" Ativar conhecimento prévio.</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Subway, bus stop, corner, block, turn left/right, straight ahead, across from, next to, meter (taxímetro).</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"How do I get to...?", "Is it far?", "Can you take me to...?" Preposições: at, on, in, to, from.</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Map Activity</td><td>Atividade com mapa. Dar e receber direções. Foco em preposições (ponto fraco).</td></tr>
+                    <tr><td class="time-cell">40-52 min</td><td class="activity-cell">Role-play</td><td>Taxi + perguntar direção + comprar bilhete de metro. 3 mini-cenas.</td></tr>
+                    <tr><td class="time-cell">52-60 min</td><td class="activity-cell">Wrap-up</td><td>Revisão de preposições. Orientar exercícios.</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa</h4><ul>
+                    <li>Completar exercícios da Aula 3</li>
+                    <li>Abrir Google Maps e descrever um caminho em inglês (gravar audio)</li>
+                    <li>Ouvir 1 episódio do "6 Minute English - BBC"</li>
+                    <li>Escrever 5 frases usando preposições: at, on, in, to, from</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 04 &mdash; 60 min</div>
+                    <h3>Restaurants & Ordering Food</h3>
+                    <div class="lesson-desc">Pedir comida, interagir com garcons, pagar</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>"What's your favorite food? Describe it." Sabores: sweet, salty, spicy, grilled.</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Menu, appetizer, main course, dessert, check/bill, tip, waiter. Cultura da gorjeta.</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"I'd like a table for...", "I'll have the...", "Would you like anything else?", "Could I have the check?" Drill: I'd like vs I want vs I'll have.</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Menu Reading</td><td>Menu real americano. Escolher entrada, prato, bebida. Perguntar sobre ingredientes.</td></tr>
+                    <tr><td class="time-cell">40-52 min</td><td class="activity-cell">Role-play</td><td>Jantar completo: entrada + pedido + pedir extra + conta + gorjeta.</td></tr>
+                    <tr><td class="time-cell">52-60 min</td><td class="activity-cell">Wrap-up</td><td>Cultural tips sobre gorjeta. Orientar exercícios.</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa</h4><ul>
+                    <li>Completar exercícios da Aula 4</li>
+                    <li>Procurar menu de restaurante americano online e praticar pedido em voz alta</li>
+                    <li>Assistir cena de restaurante em "Julie & Julia" ou "The Bear"</li>
+                    <li>Gravar audio fazendo um pedido completo</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 05 &mdash; 60 min</div>
+                    <h3>Emergencies & Health</h3>
+                    <div class="lesson-desc">Saúde, emergências, médico, farmácia e seguro</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>"Imagine you're sick in another country. What do you do?"</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Hospital, pharmacy, fever, cough, diarrhea, headache, flu, sore throat, prescription, insurance.</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"I need help", "I'm not feeling well", "I have a fever and a sore throat", "Do I need a prescription?", "I have travel insurance." Perguntas do médico: "How long have you felt this way?", "When did this symptom start?", "Do you have a fever?"</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Role-plays</td><td>(1) Farmácia: sintomas + comprar remédio. (2) Consultório médico: descrever sintomas + responder perguntas.</td></tr>
+                    <tr><td class="time-cell">40-52 min</td><td class="activity-cell">Prática Situacional</td><td>Cenários: ligar para emergência, pedir ajuda no hotel, ir ao pronto-socorro. Foco em insurance e prescription.</td></tr>
+                    <tr><td class="time-cell">52-60 min</td><td class="activity-cell">Wrap-up</td><td>Revisão dos sintomas e frases de emergência. Orientar exercícios.</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa</h4><ul>
+                    <li>Completar exercícios da Aula 5</li>
+                    <li>Praticar pronúncia dos sintomas</li>
+                    <li>Assistir uma cena de hospital em Grey's Anatomy com legendas em inglês</li>
+                    <li>Escrever 5 frases descrevendo sintomas</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <div class="lesson-card">
+            <div class="lesson-header" onclick="toggleLesson(this)">
+                <div class="lesson-header-img" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=600&q=80')"></div>
+                <div class="lesson-header-content">
+                    <div class="lesson-number">Aula 06 &mdash; 60 min</div>
+                    <h3>Shopping & Souvenirs</h3>
+                    <div class="lesson-desc">Compras, trocas, reembolso, tax-free e revisão geral</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Tempo</th><th>Atividade</th><th>Detalhes</th></tr></thead><tbody>
+                    <tr><td class="time-cell">0-5 min</td><td class="activity-cell">Warm-up</td><td>"What do you like to buy when you travel?" Ativar vocabulário de compras.</td></tr>
+                    <tr><td class="time-cell">5-15 min</td><td class="activity-cell">Vocabulário</td><td>Sale, refund, return, discount, size, fitting room, shopping cart, basket, checkout/cashier, receipt.</td></tr>
+                    <tr><td class="time-cell">15-25 min</td><td class="activity-cell">Expressões</td><td>"How much does this cost?", "Do you have this in a larger size?", "Can I try this on?", "Do you offer tax-free shopping?", "Where is the checkout/cashier?", "I'd like to return this and get a refund."</td></tr>
+                    <tr><td class="time-cell">25-40 min</td><td class="activity-cell">Role-plays</td><td>(1) Loja de roupas: tamanho, experimentar, pagar. (2) Devolução: return + refund.</td></tr>
+                    <tr><td class="time-cell">40-50 min</td><td class="activity-cell">Revisão Geral</td><td>Speed round: cenários aleatórios de todas as 6 aulas. Testar fluidez e retenção.</td></tr>
+                    <tr><td class="time-cell">50-60 min</td><td class="activity-cell">Wrap-up Final</td><td>Celebrar progresso! Comparar com nível inicial. Dicas para a viagem.</td></tr>
+                </tbody></table>
+                <div class="homework-box"><h4>Dever de Casa (Pré-Viagem)</h4><ul>
+                    <li>Completar todos os exercícios restantes</li>
+                    <li>Simulação completa: do aeroporto até voltar ao hotel</li>
+                    <li>Preparar "survival card" com frases essenciais no celular</li>
+                    <li>Durante a viagem: anotar situações reais e como se saiu</li>
+                </ul></div>
+            </div>
+        </div>
+
+        <!-- Progression -->
+        <div class="lesson-card" style="border-color:var(--gold);">
+            <div class="lesson-header" onclick="toggleLesson(this)" style="min-height:auto;">
+                <div class="lesson-header-content" style="padding:1.2rem 1.5rem;">
+                    <div class="lesson-number">Visão Geral</div>
+                    <h3>Progressão das 6 Aulas</h3>
+                    <div class="lesson-desc">De passageiro inseguro a viajante independente</div>
+                </div>
+                <div class="expand-icon">&#9660;</div>
+            </div>
+            <div class="lesson-body">
+                <table class="plan-table"><thead><tr><th>Aula</th><th>Foco</th><th>Habilidade</th><th>Meta</th></tr></thead><tbody>
+                    <tr><td class="activity-cell">1</td><td>Aeroporto</td><td>Vocabulário base + respostas curtas</td><td>Passar pela imigração sem travar</td></tr>
+                    <tr><td class="activity-cell">2</td><td>Hotel</td><td>Pedidos educados (Could I...?)</td><td>Resolver problemas sozinho</td></tr>
+                    <tr><td class="activity-cell">3</td><td>Transporte</td><td>Preposições + direções</td><td>Se locomover com confiança</td></tr>
+                    <tr><td class="activity-cell">4</td><td>Restaurante</td><td>Fluencia social</td><td>Jantar sem ajuda</td></tr>
+                    <tr><td class="activity-cell">5</td><td>Emergência</td><td>Vocabulário médico + insurance</td><td>Lidar com problemas de saúde</td></tr>
+                    <tr><td class="activity-cell">6</td><td>Compras</td><td>Vocabulário de compras + revisão</td><td>Autonomia total</td></tr>
+                </tbody></table>
+                <div class="teacher-tip"><strong>Nota pedagógica:</strong> O Ziláudio tem boa compreensão mas trava na produção oral. Estratégia: (1) vocabulário seguro, (2) expressões como "blocos prontos", (3) role-play até virar automático. Foco em preposições e conectores.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TAB 3: MATERIAL DO PROFESSOR ==================== -->
+    <div class="tab-content" id="tab-teacher">
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109db05?w=1200&q=80')">
+                <h3>Aula 1: At the Airport & Immigration</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-warm">Warm-up</span> Aquecimento (5 min)</h4>
+                    <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:0.8rem;">Comece com conversa leve:</p>
+                    <div class="expression-card"><div class="eng">How are you today?</div><div class="ptbr">Como você está hoje?</div><button class="audio-btn" onclick="speakText('How are you today?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Have you traveled recently?</div><div class="ptbr">Voce viajou recentemente?</div><button class="audio-btn" onclick="speakText('Have you traveled recently?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="teacher-tip"><strong>Dica:</strong> O Ziláudio entende bem mas trava ao responder. Deixe ele pensar, não complete as frases por ele. Se travar por mais de 10s, dê a primeira palavra como pista.</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Palavras do Aeroporto (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Boarding pass</td><td>Cartao de embarque</td><td>Here's my boarding pass.</td><td><button class="audio-btn" onclick="speakText('Here is my boarding pass', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Gate</td><td>Portão</td><td>My gate is B12.</td><td><button class="audio-btn" onclick="speakText('My gate is B twelve', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Customs</td><td>Alfândega</td><td>Go through customs.</td><td><button class="audio-btn" onclick="speakText('Go through customs', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Luggage</td><td>Bagagem</td><td>My luggage is heavy.</td><td><button class="audio-btn" onclick="speakText('My luggage is heavy', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Layover</td><td>Escala</td><td>I have a layover in Panama.</td><td><button class="audio-btn" onclick="speakText('I have a layover in Panama', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Passport</td><td>Passaporte</td><td>Your passport, please.</td><td><button class="audio-btn" onclick="speakText('Your passport please', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Aisle / Window</td><td>Corredor / Janela</td><td>Window seat, please.</td><td><button class="audio-btn" onclick="speakText('Window seat please', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Baggage claim</td><td>Esteira de bagagem</td><td>Where is the baggage claim?</td><td><button class="audio-btn" onclick="speakText('Where is the baggage claim?', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Frases Essenciais (10 min)</h4>
+                    <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:0.8rem;">Ensine como "blocos prontos" - memorizar a frase inteira.</p>
+                    <div class="expression-card"><div class="eng">I'm here on vacation.</div><div class="ptbr">Estou aqui de férias.</div><div class="context">Resposta para "What is the purpose of your visit?"</div><button class="audio-btn" onclick="speakText('I am here on vacation', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I'm staying for [number] days.</div><div class="ptbr">Vou ficar por [X] dias.</div><div class="context">Resposta para "How long will you be staying?"</div><button class="audio-btn" onclick="speakText('I am staying for ten days', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Do you have a return ticket?</div><div class="ptbr">Você tem passagem de volta?</div><div class="context">Pergunta do immigration officer</div><button class="audio-btn" onclick="speakText('Do you have a return ticket?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Are you traveling alone or with others?</div><div class="ptbr">Está viajando sozinho ou com outras pessoas?</div><div class="context">Pergunta do immigration officer</div><button class="audio-btn" onclick="speakText('Are you traveling alone or with others?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Do you have a hotel reservation?</div><div class="ptbr">Você tem reserva de hotel?</div><div class="context">Pergunta do immigration officer</div><button class="audio-btn" onclick="speakText('Do you have a hotel reservation?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Nothing to declare.</div><div class="ptbr">Nada a declarar.</div><div class="context"><strong>Atenção:</strong> Usada na Customs (alfândega), não na imigração. Quem pergunta é o <strong>customs officer</strong>, não o immigration officer.</div><button class="audio-btn" onclick="speakText('Nothing to declare', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Where is gate number [X]?</div><div class="ptbr">Onde fica o portão número [X]?</div><div class="context">Navegando pelo aeroporto</div><button class="audio-btn" onclick="speakText('Where is gate number twelve?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Where is the baggage claim?</div><div class="ptbr">Onde fica a esteira de bagagem?</div><div class="context">Após desembarcar</div><button class="audio-btn" onclick="speakText('Where is the baggage claim?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="teacher-tip"><strong>Importante:</strong> "Nothing to declare" é usada na <strong>Customs</strong> (alfândega), não na imigração. A imigração foca em: purpose of visit, duration, return ticket, hotel. A alfândega foca em: declaração de bens. Separar bem os dois momentos para o aluno.</div>
+                    <div class="teacher-tip"><strong>Estratégia:</strong> O Ziláudio perde o fio da conversa quando não entende uma palavra. Ensine: "It's okay to not understand every word." Foque no global understanding.</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-practice">Prática</span> Listening & Role-play (27 min)</h4>
+                    <div class="roleplay-scenario">
+                        <h5>Cenário 1: Check-in no Aeroporto</h5>
+                        <div class="scenario-desc">Professor = atendente. Perguntar sobre documentos, tipo de assento, peso da mala.</div>
+                    </div>
+                    <div class="roleplay-scenario">
+                        <h5>Cenário 2: Imigração Completa</h5>
+                        <div class="scenario-desc">Professor = immigration officer. Perguntas: purpose of visit, how long, return ticket, traveling alone or with others, hotel reservation. <strong>Nota:</strong> "Anything to declare?" é do <strong>customs officer</strong> (alfândega), não do immigration officer. Separar os dois cenários.</div>
+                        <div class="dialogue-container">
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-agent">IO</div><div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Passport, please. What is the purpose of your visit?<button class="audio-btn" onclick="speakText('Passport, please. What is the purpose of your visit?', this)" style="margin-top:0.4rem">&#9654;</button></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble" style="border-left:2px solid var(--gold);"><div class="speaker">Resposta esperada</div><em style="color:var(--gold)">I'm here on vacation.</em></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-agent">IO</div><div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>How long will you be staying?<button class="audio-btn" onclick="speakText('How long will you be staying in the United States?', this)" style="margin-top:0.4rem">&#9654;</button></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble" style="border-left:2px solid var(--gold);"><div class="speaker">Resposta esperada</div><em style="color:var(--gold)">Ten days. / I'm staying for ten days.</em></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-agent">IO</div><div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Do you have a return ticket?<button class="audio-btn" onclick="speakText('Do you have a return ticket?', this)" style="margin-top:0.4rem">&#9654;</button></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble" style="border-left:2px solid var(--gold);"><div class="speaker">Resposta esperada</div><em style="color:var(--gold)">Yes, I do. I'm flying back on the 15th.</em></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-agent">IO</div><div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Are you traveling alone or with others?<button class="audio-btn" onclick="speakText('Are you traveling alone or with others?', this)" style="margin-top:0.4rem">&#9654;</button></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble" style="border-left:2px solid var(--gold);"><div class="speaker">Resposta esperada</div><em style="color:var(--gold)">I'm traveling alone. / I'm with my family.</em></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-agent">IO</div><div class="dialogue-bubble"><div class="speaker">Immigration Officer</div>Do you have a hotel reservation?<button class="audio-btn" onclick="speakText('Do you have a hotel reservation?', this)" style="margin-top:0.4rem">&#9654;</button></div></div>
+                            <div class="dialogue-line"><div class="dialogue-avatar avatar-you">ZP</div><div class="dialogue-bubble" style="border-left:2px solid var(--gold);"><div class="speaker">Resposta esperada</div><em style="color:var(--gold)">Yes, I'm staying at the Hilton Hotel.</em></div></div>
+                        </div>
+                        <div class="teacher-tip"><strong>Cenário extra — Customs (Alfândega):</strong> Após a imigração, o aluno passa pela alfândega. Aqui o <strong>customs officer</strong> pergunta: "Do you have anything to declare?" → Resposta: "No, nothing to declare." Reforce que são momentos diferentes.</div>
+                    </div>
+                    <div class="teacher-tip"><strong>Importante:</strong> Se o aluno travar, NÃO traduza. Reformule mais simples: "Where will you be staying?" > "What hotel?"</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-wrap">Encerramento</span> Wrap-up (8 min)</h4>
+                    <ul style="font-size:0.85rem;color:var(--text-dim);list-style:none;padding:0;">
+                        <li style="padding:0.3rem 0;padding-left:1rem;border-left:2px solid var(--border);">Revise as palavras que o aluno mais errou</li>
+                        <li style="padding:0.3rem 0;padding-left:1rem;border-left:2px solid var(--border);">Destaque o que fez bem (reforco positivo)</li>
+                        <li style="padding:0.3rem 0;padding-left:1rem;border-left:2px solid var(--border);">Oriente exercícios extras na plataforma</li>
+                        <li style="padding:0.3rem 0;padding-left:1rem;border-left:2px solid var(--border);">Peca que assista "The Terminal" (30 min) com legendas em inglês</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80')">
+                <h3>Aula 2: Hotel Check-in & Check-out</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Palavras do Hotel (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Reservation</td><td>Reserva</td><td>I have a reservation.</td><td><button class="audio-btn" onclick="speakText('I have a reservation', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Room key</td><td>Chave do quarto</td><td>Can I get a new room key?</td><td><button class="audio-btn" onclick="speakText('Can I get a new room key?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Front desk</td><td>Recepção</td><td>Call the front desk.</td><td><button class="audio-btn" onclick="speakText('Call the front desk', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Checkout</td><td>Saída</td><td>Checkout is at 11 AM.</td><td><button class="audio-btn" onclick="speakText('Checkout is at eleven A M', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Towels</td><td>Toalhas</td><td>Extra towels, please.</td><td><button class="audio-btn" onclick="speakText('Extra towels please', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Booking</td><td>Reserva</td><td>What's your booking number?</td><td><button class="audio-btn" onclick="speakText('What is your booking number?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Early check-in</td><td>Check-in antecipado</td><td>Is early check-in available?</td><td><button class="audio-btn" onclick="speakText('Is early check-in available?', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                    <div class="teacher-tip"><strong>Nota:</strong> "Booking" e "reservation" são sinônimos. "I booked a room" = "I made a reservation." Praticar ambas.</div>
+                    <div class="teacher-tip"><strong>Foco:</strong> Ensinar "I want" (direto demais) vs "Can I" (informal OK) vs "Could I" (educado, ideal).</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Pedidos Educados (10 min)</h4>
+                    <div class="expression-card"><div class="eng">I have a reservation under the name Pereira.</div><div class="ptbr">Tenho uma reserva no nome Pereira.</div><button class="audio-btn" onclick="speakText('I have a reservation under the name Pereira', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Could I get a late checkout?</div><div class="ptbr">Poderia fazer checkout mais tarde?</div><button class="audio-btn" onclick="speakText('Could I get a late checkout?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Excuse me, the [item] in my room isn't working.</div><div class="ptbr">Com licença, o/a [item] não está funcionando.</div><button class="audio-btn" onclick="speakText('Excuse me, the shower in my room is not working', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Could I have some extra towels, please?</div><div class="ptbr">Poderia me trazer toalhas extras?</div><button class="audio-btn" onclick="speakText('Could I have some extra towels please?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I booked a double room.</div><div class="ptbr">Eu reservei um quarto de casal.</div><button class="audio-btn" onclick="speakText('I booked a double room', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Is early check-in available?</div><div class="ptbr">É possível fazer check-in antecipado?</div><button class="audio-btn" onclick="speakText('Is early check-in available?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1200&q=80')">
+                <h3>Aula 3: Getting Around</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Transporte & Direções (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Turn left / right</td><td>Vire esquerda/direita</td><td>Turn left at the corner.</td><td><button class="audio-btn" onclick="speakText('Turn left at the corner', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Go straight</td><td>Siga em frente</td><td>Go straight for two blocks.</td><td><button class="audio-btn" onclick="speakText('Go straight for two blocks', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Across from</td><td>Em frente a</td><td>It's across from the bank.</td><td><button class="audio-btn" onclick="speakText('It is across from the bank', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Next to</td><td>Ao lado de</td><td>The pharmacy is next to the hotel.</td><td><button class="audio-btn" onclick="speakText('The pharmacy is next to the hotel', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Block</td><td>Quadra</td><td>It's three blocks away.</td><td><button class="audio-btn" onclick="speakText('It is three blocks away', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Meter</td><td>Taxímetro</td><td>Can you turn on the meter?</td><td><button class="audio-btn" onclick="speakText('Can you turn on the meter?', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                    <div class="teacher-tip"><strong>Ponto crítico:</strong> Preposições sao o ponto fraco do Ziláudio. Dedique tempo extra. Use objetos da sala: "The book is ON the table, NEXT TO the pen."</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Pedindo Direções (10 min)</h4>
+                    <div class="expression-card"><div class="eng">Excuse me, how do I get to [place]?</div><div class="ptbr">Como chego em [lugar]?</div><button class="audio-btn" onclick="speakText('Excuse me, how do I get to Times Square?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Is it far from here? Can I walk?</div><div class="ptbr">E longe daqui? Posso ir a pe?</div><button class="audio-btn" onclick="speakText('Is it far from here? Can I walk?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Can you take me to [address]? I have it on my phone.</div><div class="ptbr">Pode me levar? Tenho no celular.</div><button class="audio-btn" onclick="speakText('Can you take me to this address? I have it on my phone.', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200&q=80')">
+                <h3>Aula 4: Restaurants & Ordering Food</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Restaurante (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Menu</td><td>Cardápio</td><td>Could I see the menu?</td><td><button class="audio-btn" onclick="speakText('Could I see the menu?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Appetizer</td><td>Entrada</td><td>I'll start with an appetizer.</td><td><button class="audio-btn" onclick="speakText('I will start with an appetizer', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Check / Bill</td><td>Conta</td><td>Could I have the check?</td><td><button class="audio-btn" onclick="speakText('Could I have the check please?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Tip</td><td>Gorjeta</td><td>15-20% is standard.</td><td><button class="audio-btn" onclick="speakText('The standard tip is fifteen to twenty percent', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                    <div class="teacher-tip"><strong>Cultural tip:</strong> Nos EUA, gorjeta 15-20% e obrigatória na prática. Não chame o garçom de "waiter!" - use "Excuse me" com contato visual.</div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Pedindo Comida (10 min)</h4>
+                    <div class="expression-card"><div class="eng">I'd like a table for [number], please.</div><div class="ptbr">Gostaria de uma mesa para [X].</div><button class="audio-btn" onclick="speakText('I would like a table for two please', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I'll have the [dish], please.</div><div class="ptbr">Vou querer o/a [prato].</div><button class="audio-btn" onclick="speakText('I will have the grilled chicken please', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Could you give me a few more minutes?</div><div class="ptbr">Pode me dar mais uns minutos?</div><button class="audio-btn" onclick="speakText('Could you give me a few more minutes?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Would you like anything else?</div><div class="ptbr">Gostaria de mais alguma coisa?</div><div class="context">Pergunta comum do garçom após o pedido</div><button class="audio-btn" onclick="speakText('Would you like anything else?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1200&q=80')">
+                <h3>Aula 5: Emergencies & Health</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Emergências & Saúde (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Pharmacy</td><td>Farmácia</td><td>Where is the nearest pharmacy?</td><td><button class="audio-btn" onclick="speakText('Where is the nearest pharmacy?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Headache</td><td>Dor de cabeça</td><td>I have a headache.</td><td><button class="audio-btn" onclick="speakText('I have a headache', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Fever</td><td>Febre</td><td>I have a fever.</td><td><button class="audio-btn" onclick="speakText('I have a fever', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Cough</td><td>Tosse</td><td>I have a bad cough.</td><td><button class="audio-btn" onclick="speakText('I have a bad cough', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Diarrhea</td><td>Diarreia</td><td>I have diarrhea.</td><td><button class="audio-btn" onclick="speakText('I have diarrhea', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Flu</td><td>Gripe</td><td>I think I have the flu.</td><td><button class="audio-btn" onclick="speakText('I think I have the flu', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Sore throat</td><td>Dor de garganta</td><td>I have a sore throat.</td><td><button class="audio-btn" onclick="speakText('I have a sore throat', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Prescription</td><td>Receita médica</td><td>Do I need a prescription?</td><td><button class="audio-btn" onclick="speakText('Do I need a prescription?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Insurance</td><td>Seguro</td><td>I have travel insurance.</td><td><button class="audio-btn" onclick="speakText('I have travel insurance', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Frases de Emergência (10 min)</h4>
+                    <div class="expression-card"><div class="eng">I need help, please. It's an emergency.</div><div class="ptbr">Preciso de ajuda. É uma emergência.</div><button class="audio-btn" onclick="speakText('I need help please. It is an emergency.', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I'm not feeling well. Is there a doctor nearby?</div><div class="ptbr">Não estou bem. Tem médico por perto?</div><button class="audio-btn" onclick="speakText('I am not feeling well. Is there a doctor nearby?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I have a fever and a sore throat.</div><div class="ptbr">Estou com febre e dor de garganta.</div><button class="audio-btn" onclick="speakText('I have a fever and a sore throat', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Do I need a prescription for this medicine?</div><div class="ptbr">Preciso de receita para este remédio?</div><button class="audio-btn" onclick="speakText('Do I need a prescription for this medicine?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I have travel insurance. Here's my card.</div><div class="ptbr">Tenho seguro viagem. Aqui está meu cartão.</div><button class="audio-btn" onclick="speakText('I have travel insurance. Here is my card.', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-practice">Prática</span> Perguntas do Médico (10 min)</h4>
+                    <p style="font-size:0.85rem;color:var(--text-dim);margin-bottom:0.8rem;">Ensine ao aluno como entender e responder perguntas comuns de um médico:</p>
+                    <div class="expression-card"><div class="eng">How long have you felt this way?</div><div class="ptbr">Há quanto tempo você está se sentindo assim?</div><div class="context">Pergunta do médico sobre duração dos sintomas</div><button class="audio-btn" onclick="speakText('How long have you felt this way?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">When did this symptom start?</div><div class="ptbr">Quando esse sintoma começou?</div><div class="context">Pergunta do médico sobre início</div><button class="audio-btn" onclick="speakText('When did this symptom start?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Do you have a fever?</div><div class="ptbr">Você está com febre?</div><div class="context">Pergunta do médico sobre febre</div><button class="audio-btn" onclick="speakText('Do you have a fever?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="teacher-tip"><strong>Dica:</strong> Role-play: professor faz papel de médico. Praticar a sequência completa: recepção > descrever sintomas > responder perguntas > receber diagnóstico.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="teacher-lesson">
+            <div class="teacher-hero" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&q=80')">
+                <h3>Aula 6: Shopping & Souvenirs</h3>
+                <div class="hero-sub">Material completo do professor &mdash; 60 minutos</div>
+            </div>
+            <div class="teacher-body">
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-vocab">Vocabulário</span> Compras (10 min)</h4>
+                    <table class="vocab-table"><thead><tr><th>English</th><th>Portugues</th><th>Exemplo</th><th>Audio</th></tr></thead><tbody>
+                        <tr><td class="word-cell">Sale</td><td>Promoção</td><td>This is on sale!</td><td><button class="audio-btn" onclick="speakText('This is on sale!', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Refund</td><td>Reembolso</td><td>I'd like a refund.</td><td><button class="audio-btn" onclick="speakText('I would like a refund', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Return</td><td>Devolução</td><td>I'd like to return this.</td><td><button class="audio-btn" onclick="speakText('I would like to return this', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Size</td><td>Tamanho</td><td>Do you have this in large?</td><td><button class="audio-btn" onclick="speakText('Do you have this in large?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Fitting room</td><td>Provador</td><td>Where's the fitting room?</td><td><button class="audio-btn" onclick="speakText('Where is the fitting room?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Checkout / Cashier</td><td>Caixa</td><td>Where is the checkout?</td><td><button class="audio-btn" onclick="speakText('Where is the checkout?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Shopping cart</td><td>Carrinho de compras</td><td>I need a shopping cart.</td><td><button class="audio-btn" onclick="speakText('I need a shopping cart', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Basket</td><td>Cesta</td><td>Can I have a basket?</td><td><button class="audio-btn" onclick="speakText('Can I have a basket?', this)">&#9654;</button></td></tr>
+                        <tr><td class="word-cell">Receipt</td><td>Recibo</td><td>Can I have a receipt?</td><td><button class="audio-btn" onclick="speakText('Can I have a receipt?', this)">&#9654;</button></td></tr>
+                    </tbody></table>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-express">Expressões</span> Frases de Compras (10 min)</h4>
+                    <div class="expression-card"><div class="eng">How much does this cost?</div><div class="ptbr">Quanto custa isso?</div><button class="audio-btn" onclick="speakText('How much does this cost?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Do you offer tax-free shopping?</div><div class="ptbr">Vocês oferecem compras tax-free?</div><button class="audio-btn" onclick="speakText('Do you offer tax-free shopping?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Can I try this on? Where is the fitting room?</div><div class="ptbr">Posso experimentar? Onde fica o provador?</div><button class="audio-btn" onclick="speakText('Can I try this on? Where is the fitting room?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">I'd like to return this and get a refund.</div><div class="ptbr">Gostaria de devolver e receber reembolso.</div><button class="audio-btn" onclick="speakText('I would like to return this and get a refund', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Where is the checkout / cashier?</div><div class="ptbr">Onde fica o caixa?</div><button class="audio-btn" onclick="speakText('Where is the checkout?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                    <div class="expression-card"><div class="eng">Can I pay by card?</div><div class="ptbr">Posso pagar no cartão?</div><button class="audio-btn" onclick="speakText('Can I pay by card?', this)" style="margin-top:0.4rem">&#9654; Ouvir</button></div>
+                </div>
+                <div class="teacher-section">
+                    <h4><span class="phase-tag phase-practice">Prática</span> Speed Round Final + Revisão (15 min)</h4>
+                    <div class="roleplay-scenario"><h5>Revisão Geral</h5><div class="scenario-desc">Lance cenários aleatórios de TODAS as 6 aulas. O aluno tem 30s para responder. Testa fluidez e retenção.</div></div>
+                    <div class="teacher-tip"><strong>Encerramento:</strong> Compare o nível com a consultoria inicial. Celebre! Dicas: usar inglês no Google Maps, pedir coisas em inglês, anotar situações reais no celular durante a viagem.</div>
+                </div>
+            </div>
+        </div>
+
+        <a class="drive-link" href="#" target="_blank" onclick="alert('Configure o link do Google Drive aqui!')">Abrir Pasta no Google Drive</a>
+    </div>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('tab-' + tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function toggleLesson(header) { header.parentElement.classList.toggle('open'); }
+
+    let selectedVocab = {};
+    function selectVocab(el, gridId) {
+        if (el.classList.contains('correct')) return;
+        if (!selectedVocab[gridId]) selectedVocab[gridId] = null;
+        if (selectedVocab[gridId]) {
+            const prev = selectedVocab[gridId];
+            if (prev === el) { prev.classList.remove('selected'); selectedVocab[gridId] = null; return; }
+            if (prev.dataset.pair === el.dataset.pair && prev.dataset.type !== el.dataset.type) {
+                prev.classList.remove('selected'); prev.classList.add('correct'); el.classList.add('correct');
+                selectedVocab[gridId] = null; updateProgress();
+            } else {
+                prev.classList.add('wrong'); el.classList.add('wrong');
+                setTimeout(() => { prev.classList.remove('wrong','selected'); el.classList.remove('wrong'); }, 600);
+                selectedVocab[gridId] = null;
+            }
+        } else { el.classList.add('selected'); selectedVocab[gridId] = el; }
+    }
+
+    function speakPhrase(btn) {
+        const card = btn.closest('.speech-card'); if(card) speakText(card.dataset.phrase, btn);
+    }
+
+    function speakText(text, btn) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=0.85; u.pitch=1;
+            window.speechSynthesis.speak(u);
+        }
+    }
+
+    let activeRecognition = null;
+
+    function startRecording(btn) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { alert('Use Google Chrome para reconhecimento de voz.'); return; }
+        const card = btn.closest('.speech-card');
+        const target = card.dataset.phrase.toLowerCase().replace(/[^a-z0-9'\s]/g, '');
+        const resultDiv = card.querySelector('.speech-result');
+        const stopBtn = card.querySelector('.btn-stop');
+        if (btn.classList.contains('recording')) return;
+
+        // Show/hide buttons
+        btn.classList.add('recording', 'hidden');
+        stopBtn.classList.add('visible');
+
+        const r = new SR();
+        r.lang = 'en-US';
+        r.interimResults = false;
+        r.maxAlternatives = 3;
+        r.continuous = true;
+        activeRecognition = { recognition: r, btn: btn, stopBtn: stopBtn, card: card };
+        r.start();
+
+        function resetButtons() {
+            btn.classList.remove('recording', 'hidden');
+            stopBtn.classList.remove('visible');
+            activeRecognition = null;
+        }
+
+        r.onresult = function(event) {
+            const best = event.results[event.results.length - 1][0].transcript.toLowerCase().replace(/[^a-z0-9'\s]/g, '');
+            const analysis = analyzeWords(target, best);
+            resultDiv.classList.add('show'); resultDiv.classList.remove('good','try-again','bad');
+            let html = '';
+            if (analysis.score >= 0.8) { resultDiv.classList.add('good'); html += '<strong>Excelente!</strong> Sua pronúncia está ótima!'; updateProgress(); }
+            else if (analysis.score >= 0.5) { resultDiv.classList.add('try-again'); html += '<strong>Quase lá!</strong> Veja o que ajustar:'; }
+            else { resultDiv.classList.add('bad'); html += '<strong>Vamos praticar mais.</strong> Veja a comparação:'; }
+            html += '<div class="word-comparison">';
+            html += '<div class="comp-label">Frase esperada:</div><div class="comp-words">';
+            analysis.expected.forEach(w => { html += '<span class="word-box word-'+(w.status==='correct'?'correct':'missing')+'"><span class="word-icon">'+(w.status==='correct'?'&#10003;':'&#10071;')+'</span> '+w.word+'</span>'; });
+            html += '</div><div class="comp-label">Voce disse:</div><div class="comp-words">';
+            analysis.spoken.forEach(w => {
+                const cls = w.status==='correct'?'correct':w.status==='extra'?'extra':'wrong';
+                const icon = w.status==='correct'?'&#10003;':w.status==='extra'?'~':'&#10007;';
+                html += '<span class="word-box word-'+cls+'"><span class="word-icon">'+icon+'</span> '+w.word+'</span>';
+            });
+            html += '</div>';
+            if (analysis.wrongWords.length > 0) {
+                html += '<div class="speech-suggestion"><strong>Foque nestas palavras:</strong> ';
+                html += analysis.wrongWords.map(w => '"<strong>'+w.expected+'</strong>"'+(w.got?' (você disse "'+w.got+'")':' (não detectada)')).join(' &middot; ');
+                html += '<br><span style="font-size:0.72rem;opacity:0.7;">Clique em Ouvir e preste atenção na pronúncia dessas palavras.</span></div>';
+            }
+            html += '</div>';
+            resultDiv.innerHTML = html;
+            resetButtons();
+        };
+
+        r.onerror = function() {
+            resetButtons();
+            resultDiv.classList.add('show','try-again');
+            resultDiv.innerHTML = 'Não consegui ouvir. Verifique seu microfone e tente novamente.';
+        };
+
+        r.onend = function() { resetButtons(); };
+
+        // Safety timeout 30s
+        setTimeout(() => { if (btn.classList.contains('recording')) { r.stop(); resetButtons(); } }, 30000);
+    }
+
+    function stopRecording(stopBtn) {
+        if (activeRecognition) {
+            activeRecognition.recognition.stop();
+        }
+    }
+
+    function analyzeWords(targetStr, spokenStr) {
+        const tw = targetStr.split(/\s+/).filter(w=>w), sw = spokenStr.split(/\s+/).filter(w=>w);
+        const m=tw.length, n=sw.length, dp=Array.from({length:m+1},()=>Array(n+1).fill(0));
+        for(let i=1;i<=m;i++) for(let j=1;j<=n;j++) dp[i][j]=wordsMatch(tw[i-1],sw[j-1])?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+        const mt=new Set(), ms=new Set(); let i=m,j=n;
+        while(i>0&&j>0){if(wordsMatch(tw[i-1],sw[j-1])){mt.add(i-1);ms.add(j-1);i--;j--;}else if(dp[i-1][j]>dp[i][j-1])i--;else j--;}
+        const expected=tw.map((w,i)=>({word:w,status:mt.has(i)?'correct':'missing'}));
+        const spoken=sw.map((w,i)=>({word:w,status:ms.has(i)?'correct':'wrong'}));
+        const wrongWords=[], missedTW=tw.filter((_,i)=>!mt.has(i)), wrongSW=sw.filter((_,i)=>!ms.has(i));
+        missedTW.forEach((t,i)=>wrongWords.push({expected:t,got:wrongSW[i]||null}));
+        wrongSW.slice(missedTW.length).forEach(s=>{spoken.forEach(sp=>{if(sp.word===s&&sp.status==='wrong')sp.status='extra';});});
+        return{expected,spoken,wrongWords,score:mt.size/Math.max(m,1)};
+    }
+
+    function wordsMatch(a,b){if(a===b)return true;const ca=a.replace(/'/g,''),cb=b.replace(/'/g,'');if(ca===cb)return true;if(a.length>3&&b.length>3&&levenshtein(a,b)<=1)return true;return false;}
+    function levenshtein(a,b){const m=[];for(let i=0;i<=b.length;i++)m[i]=[i];for(let j=0;j<=a.length;j++)m[0][j]=j;for(let i=1;i<=b.length;i++)for(let j=1;j<=a.length;j++)m[i][j]=b[i-1]===a[j-1]?m[i-1][j-1]:Math.min(m[i-1][j-1]+1,m[i][j-1]+1,m[i-1][j]+1);return m[b.length][a.length];}
+
+    function checkBlank(btn) {
+        const item=btn.closest('.fill-blank-item'), input=item.querySelector('.blank-input');
+        input.classList.remove('correct','wrong');
+        if(input.value.toLowerCase().trim()===input.dataset.answer.toLowerCase().trim()){input.classList.add('correct');updateProgress();}
+        else{input.classList.add('wrong');setTimeout(()=>input.classList.remove('wrong'),1000);}
+    }
+
+    function selectQuiz(o) {
+        const p=o.closest('.quiz-options'); if(p.querySelector('.correct'))return;
+        if(o.dataset.correct==='true'){o.classList.add('correct');updateProgress();}
+        else{o.classList.add('wrong');setTimeout(()=>o.classList.remove('wrong'),800);}
+    }
+
+    function checkDialogue(input) {
+        const a=input.dataset.answer.toLowerCase(), v=input.value.toLowerCase().trim();
+        if(v.includes(a)||a.includes(v)&&v.length>2){input.style.color='var(--success)';input.style.fontWeight='700';}
+        else{input.style.color='var(--gold)';input.style.fontWeight='500';}
+    }
+
+    function updateProgress() {
+        const totals={1:{v:7,s:7,b:4,q:2},2:{v:8,s:7,b:3,q:2},3:{v:5,s:4,b:3,q:0},4:{v:4,s:4,b:0,q:2},5:{v:10,s:5,b:3,q:2},6:{v:7,s:5,b:3,q:2}};
+        let td=0,ta=0;
+        for(let l=1;l<=6;l++){
+            const c=document.getElementById('ex-lesson-'+l); if(!c)continue;
+            const t=totals[l], lt=t.v+t.s+t.b+t.q; ta+=lt;
+            const ld=c.querySelectorAll('.vocab-item.correct').length/2+c.querySelectorAll('.speech-result.good').length+c.querySelectorAll('.blank-input.correct').length+c.querySelectorAll('.quiz-option.correct').length;
+            td+=ld;
+            const pct=lt>0?Math.round(ld/lt*100):0;
+            const bar=c.querySelector('[data-lesson-progress="'+l+'"]'), lbl=c.querySelector('[data-lesson-pct="'+l+'"]');
+            if(bar)bar.style.width=pct+'%'; if(lbl)lbl.textContent=pct+'%';
+            if(pct>=80)document.getElementById('stamp'+l).classList.add('earned');
+        }
+        const op=ta>0?Math.round(td/ta*100):0;
+        document.getElementById('progressBar').style.width=op+'%';
+        document.getElementById('progressPercent').textContent=op+'%';
+        saveState();
+    }
+
+    function saveState() {
+        const s={vocab:[],speech:[],blanks:[],quiz:[],tn:document.getElementById('teacherNotes').value,sn:document.getElementById('studentNotes').value};
+        document.querySelectorAll('.vocab-item.correct').forEach(e=>s.vocab.push(e.dataset.pair+'-'+e.dataset.type));
+        document.querySelectorAll('.speech-result.good').forEach(e=>s.speech.push(e.closest('.speech-card').dataset.phrase));
+        document.querySelectorAll('.blank-input.correct').forEach(e=>s.blanks.push(e.dataset.answer));
+        document.querySelectorAll('.quiz-option.correct').forEach(e=>s.quiz.push(e.textContent.trim().substring(0,30)));
+        localStorage.setItem('zilaudio-travel',JSON.stringify(s));
+    }
+
+    function loadState() {
+        const r=localStorage.getItem('zilaudio-travel'); if(!r)return;
+        const s=JSON.parse(r);
+        if(s.tn)document.getElementById('teacherNotes').value=s.tn;
+        if(s.sn)document.getElementById('studentNotes').value=s.sn;
+        if(s.vocab)s.vocab.forEach(k=>{const[p,t]=k.split('-');document.querySelectorAll(`.vocab-item[data-pair="${p}"][data-type="${t}"]`).forEach(e=>e.classList.add('correct'));});
+        if(s.blanks)s.blanks.forEach(a=>{document.querySelectorAll(`.blank-input[data-answer="${a}"]`).forEach(e=>{e.value=a;e.classList.add('correct');});});
+        if(s.quiz)s.quiz.forEach(t=>{document.querySelectorAll('.quiz-option[data-correct="true"]').forEach(e=>{if(e.textContent.trim().substring(0,30)===t)e.classList.add('correct');});});
+        updateProgress();
+    }
+
+    function saveNotes(){saveState();}
+    function resetProgress(){if(confirm('Tem certeza que deseja resetar todo o progresso?')){localStorage.removeItem('zilaudio-travel');location.reload();}}
+    loadState();
+</script>
+</body>
+</html>
